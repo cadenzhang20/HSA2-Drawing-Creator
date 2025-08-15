@@ -1,0 +1,45 @@
+this is a pseudo code text document for the custom graphic maker
+
+STRUCTURE
+graphics console
+	// user interface
+	display
+		display image
+		display last point
+		display output shape
+		
+	(object) (thread) console ui    --------this section could also use key binding instead of a console ui
+		// save states
+			--attributes
+			arraylist of shapes
+				shape
+					--attributes
+					rectangle, oval, line, or polygon
+					color
+					--methods
+					display it on graphics console
+					returns text for cvs storage
+			--methods
+			view the last n shapes
+			delete shape
+			undo last n shapes
+			save current shapes
+		// actions/settings
+			--attributes
+			tool -> shape, eye dropper
+			last tool used
+			color, line thickness
+			--methods
+			set tool to {shape, eye dropper}
+				set shape to
+				eye dropper -> defaults back to the last tool used
+			set color to
+				set transparency to
+			set line thickness to
+
+csv file reader
+	load csv file
+	convert to shape
+	
+
+

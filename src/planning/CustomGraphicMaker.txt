@@ -1,0 +1,121 @@
+----- Welcome the to Custom Graphic Maker! -----
+the Graphics Console can be used to draw over the displayed image
+the ConsoleUI can be used to manage saved data, do actions, and change settings
+begin by opening or creating a file to store the drawing data
+
+enter file name without extension
+> text
+Opened: text.csv
+-- Retrieved shapes
+
+use 'help' to see a list of commands
+> help
+commands:
+save state tools
+  count - get shape count
+  v {n} - view the last n shapes
+  d {n} - delete the nth last shape
+  u {} - undos last shape
+  u {n} - undos up to the last n shapes
+  save {to} - saves the current shapes to the current file
+  save {as filename} - saves the current shapes to new file of filename
+  quit - saves and quits the program
+user interface tools
+  check - display tool, rgba value, and line thickness
+  t {[r]ect, [o]val, [l]ine, [p]olygon, [e]yedropper} - set tool
+  c {rgb or rgba} - set color // ex. 255,0,0 or 255,0,0,50
+  a {n} - set rgba alpha value to n
+  t {n} - set line thickness to n
+
+> notACommand
+invalid argument 'notACommand' , use 'help' to see a list of commands
+
+> v 4
+last 4 shape(s), ranked soonest to latest:
+  1. Rectangle at (0,200) with bound (100,100), rgb(0,0,0)
+  2. Rectangle at (200,200) with bound (100,100), rgb(0,0,0)
+  3. Oval at (0,0) with bound (100,100), rgb(0,0,0)
+  4. Oval at (200,0) with bound (100,100), rgb(0,0,0)
+
+> v -80
+invalid argument '-80', use 'help' to see a list of commands
+
+> v 1000 // more then the current number of shapes
+there are only 4 shapes
+last 4 shape(s), ranked soonest to latest:
+1. Rectangle at (0,200) with bound (100,100), rgb(0,0,0)
+2. Rectangle at (200,200) with bound (100,100), rgb(0,0,0)
+3. Oval at (0,0) with bound (100,100), rgb(0,0,0)
+4. Oval at (200,0) with bound (100,100), rgb(0,0,0)
+
+> d 3
+deleted -- Oval at (0,0) with bound (100,100), rgb(0,0,0)
+
+> v 3
+last 3 shape(s), ranked soonest to latest:
+1. Rectangle at (0,200) with bound (100,100), rgb(0,0,0)
+2. Rectangle at (200,200) with bound (100,100), rgb(0,0,0)
+3. Oval at (200,0) with bound (100,100), rgb(0,0,0)
+
+> u
+undid last shape -- Rectangle at (0,200) with bound (100,100), rgb(0,0,0)
+
+> v 4
+there are only 2 shapes
+last 2 shape(s), ranked soonest to latest:
+1. Rectangle at (200,200) with bound (100,100), rgb(0,0,0)
+2. Oval at (200,0) with bound (100,100), rgb(0,0,0)
+
+> save
+invalid argument '', use 'help' to see a list of commands
+
+> save as draw1
+current drawing saved as new file 'draw1.csv'
+
+> save to
+current drawing saved to 'text.csv'
+
+> check
+tool is rectangle
+color is (255, 255, 255, 0)
+line thickness is 1
+
+> t r
+tool set to rectangle
+
+> t o
+tool set to oval
+
+> t l
+tool set to line
+
+> t p
+tool set to polygon
+your polygon ends with a right click
+
+> t e
+tool set to eye dropper
+click anywhere to sample color
+color set to 255,255,255    // will never have alpha value
+tool set back to polygon
+
+> c 255,0,0
+color set to 255,0,0    // alpha value would not be changed
+
+> c 255,0,0,50
+color set to 255,0,0,50
+
+> a 255
+alpha value set to 255.    // does not change rgb values
+
+> t 10
+line thickness set to 10
+
+> check
+tool is polygon
+color is (255, 0, 0, 255)
+line thickness is 10
+
+> quit
+current drawing saved to 'text.csv'
+thanks you for using this program, goodbye
